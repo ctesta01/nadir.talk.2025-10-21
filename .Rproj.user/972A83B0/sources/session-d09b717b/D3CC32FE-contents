@@ -1,0 +1,129 @@
+---
+title: "From Cross-Validation Debates to Super Learner Consensus"
+subtitle: "How the Statistical Community Unified Around CV-Based Model Selection"
+author: "Christian Testa"
+format:
+  revealjs:
+    theme: [default, dark]
+    slide-number: true
+    incremental: true
+    transition: fade
+---
+
+## 1. The Era of Debate
+
+### Competing Philosophies
+- In the 1980s–1990s, model selection was deeply contested.
+- Cross-validation (CV) was *not* the obvious or universal choice.
+- Rivals: information criteria (AIC, Cp, BIC), jackknife, bootstrap, and ad-hoc resampling.
+
+### Central Question
+> *What risk are we actually estimating?*
+
+Researchers debated whether CV approximated the *true generalization error* or some distorted conditional version, given the data-adaptive path that produced each model.
+
+---
+
+## 2. The Subtleties in Dispute
+
+### 2.1 Double Use of Data
+- Critics argued that CV still **reuses data** for both model fitting and assessment.
+- Early AIC/Cp approaches underestimated true error because they ignored this adaptivity.
+
+### 2.2 Which Cross-Validation?
+- Leave-One-Out CV (LOOCV): low bias, **high variance**.
+- $V$-fold CV (e.g. 10-fold): more stable in finite samples.
+- Bootstrap variants (.632 rule) added bias corrections—but at the cost of new complications.
+
+---
+
+## 3. Instability and Correlation Issues
+
+### Weight-Fitting Instability
+- Naively fitting ensemble weights on the same data led to overfitting.
+- Especially bad when learners were **highly correlated**.
+
+### Remedies Debated
+- Use **level-one predictions** from held-out folds.
+- Impose **constraints** (non-negativity, sum-to-one) on ensemble weights to prevent extrapolation.
+
+---
+
+## 4. Stacking Enters: Breiman (1996)
+
+### Key Ideas
+- Use $V$-fold CV to generate level-one data.
+- Fit a linear model of outcome on these predictions.
+- Constrain weights to be nonnegative and sum to one.
+
+### Why It Worked
+- Constrained weights yield *interpolating predictors*.
+- 10-fold often outperformed leave-one-out.
+- Heterogeneous libraries (e.g. trees + kNN) improved performance beyond any single learner.
+
+---
+
+## 5. Why CV Risk Wasn't Obviously Right
+
+### 5.1 Target Ambiguity
+Different CV schemes estimate different versions of risk:
+- Conditional vs. marginal expectations.
+- Finite-sample bias–variance trade-offs.
+
+### 5.2 Loss Alignment
+- CV depends on the chosen **loss function**.
+- If the loss doesn’t match the scientific or inferential target, model choice can be misleading.
+
+### 5.3 Missing Theory
+- Early CV use was largely empirical.
+- Critics demanded formal guarantees that CV-selected models weren’t just convenient heuristics.
+
+---
+
+## 6. Theoretical Turning Point
+
+### Unified View (van der Laan & Dudoit)
+- Defined CV risk estimation under general loss functions.
+- Proved **oracle inequalities**: CV performs nearly as well as the oracle model minimizing true risk.
+
+### The Super Learner Framework
+- Extends stacking: combine or select among learners to minimize CV risk.
+- Theoretical result: achieves risk within $o_P(1)$ of the best convex combination in the library.
+
+---
+
+## 7. Stacked Regression vs. Super Learner
+
+| Aspect | Stacked Regressions (Breiman, 1996) | Super Learner (van der Laan et al., 2007) |
+|--------|-------------------------------------|--------------------------------------------|
+| **Goal** | Improve prediction by linear combination | Minimize cross-validated risk over library |
+| **Level-one data** | CV predictions (10-fold) | Same idea, generalized loss-based framework |
+| **Meta-learner** | Linear regression with nonnegativity constraints | Flexible regression or optimization (parametric or penalized) |
+| **Guarantee** | Empirical success, partial analysis | Proven oracle inequality and asymptotic optimality |
+| **When it shines** | Heterogeneous learners | Any loss-based prediction or causal target |
+
+---
+
+## 8. Why Consensus Arose
+
+### Two Catalysts
+1. **Stacking’s empirical success**—robust, easy to implement, stable under V-fold CV.
+2. **Super Learner’s theoretical foundation**—formal oracle results unifying prediction, density, survival, and causal settings.
+
+### The Modern Recipe
+- Loss-based CV risk.
+- Moderate V (5–10 folds).
+- Regularized meta-learning.
+- Transparent alignment of loss, estimand, and model.
+
+---
+
+## 9. Key Takeaways
+
+- CV became standard not by default but by *resolution of conceptual disputes*.
+- Stability, bias control, and loss alignment were the decisive issues.
+- **Stacking** provided the practical breakthrough.
+- **Super Learner** supplied the formal justification.
+
+> Cross-validation emerged as the *principled mechanism* for empirical risk minimization—bridging pragmatic ensemble learning and semiparametric theory.
+

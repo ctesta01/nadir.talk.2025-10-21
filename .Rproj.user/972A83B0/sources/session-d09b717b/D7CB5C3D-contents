@@ -1,0 +1,493 @@
+---
+title: "{nadir}"
+subtitle: "A new package for super learning!"
+format: 
+  revealjs:
+    theme: [style.scss]
+    footer: '[ctesta01.github.io/nadir](https://ctesta01.github.io/nadir)'
+    slide-number: true
+    html-math-method: mathjax
+    
+template-partials:
+  - title-slide.html
+  
+title-slide-attributes:
+  data-background-image: 'https://images.unsplash.com/photo-1583156340160-7867f31285d5?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=2670' 
+  data-background-color: 'black' 
+  data-background-opacity: '80%'
+
+revealjs-plugins:
+  - pointer
+---
+
+## Hello! 
+
+![](images/hodu_wave.jpg){.absolute left=0 top=100 height='500px'}
+
+![](images/nadir_screenshot.png){.absolute left=376 top=98 width='650px'}
+
+## Outline
+
+  * super learner
+  * {nadir}
+    * programming
+    * packaging
+    * features
+  * optimality
+  * future directions 
+
+## Motivation {background-image='https://images.unsplash.com/photo-1533073526757-2c8ca1df9f1c?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=2340' background-color='black' background-opacity='60%'}
+
+I want to use machine learning, but there's too many options! 😱
+
+## How to Decide? $\to$ Model selection {background-image='https://images.unsplash.com/photo-1605003179269-c446bb939f00?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1287' background-color='#f28aaa' background-opacity='60%'}
+
+* Information criteria, jackknife, bootstrap, etc. rival methods. were around
+* Cross-validation was not the obvious or universal choice. 
+
+Scholars debated if CV approximated the **true generalization error**.
+
+## Issues of Dispute {background-image='https://images.unsplash.com/photo-1538947151057-dfe933d688d1?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=2670' background-color='#a1c2ed' background-opacity='60%'}
+
+- Critics of CV argued that it still reuses data for
+both model fitting and assessment. 
+- AIC/Cp approaches underestimate true generalization error.
+- Which CV is best? Leave-one-out? V-fold-CV? Bootstrapping variants?
+
+## Stacking: Breiman (1996) 
+
+:::{.columns}
+:::{.column width='70%'}
+<small>
+*Key ideas:*
+
+  - Use V-fold CV to generate level-one data
+  - Fit a linear model of the outcome on these predictions
+  - Constrain the weights to be nonnegative and sum to 1
+  
+*Advantages:*
+
+  - Constrained weights enforce interpolation (no extrapolation!) 
+  - 10-fold cross-validation empirically outperformed leave-one-out
+  - A mix of many learners outperformed any single learner
+  
+</small>
+:::
+:::{.column width='30%'}
+![](https://images.unsplash.com/photo-1520954052043-8527729d0817?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=2670)
+:::
+:::
+
+## Super Learner {background-image="https://images.unsplash.com/photo-1457369804613-52c61a468e7d?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=2670" background-color='black' background-opacity='30%'}
+
+In a series of papers ('03, '04, '05) Sandrine Dudoit and Mark van der Laan 
+develop theory demonstrating the optimality of cross-validated risk estimators, and
+in 2007 van der Laan, Polley and Hubbard publish *Super learner*. 
+
+::: {style="font-size: 50%;"}
+  * Dudoit, Sandrine and van der Laan, Mark J., "Asymptotics of Cross-Validated Risk Estimation in Estimator Selection and Performance Assessment". U.C. Berkeley Division of Biostatistics Working Paper Series. Working Paper 126.
+  * van der Laan, Mark J.; Dudoit, Sandrine; and Keles, Sunduz, "Asymptotic Optimality of Likelihood Based Cross-Validation". U.C. Berkeley Division of Biostatistics Working Paper Series. Working Paper 125.
+  * van der Laan, Mark J. and Dudoit, Sandrine, "Unified Cross-Validation Methodology For Selection Among Estimators and a General Cross-Validated Adaptive Epsilon-Net Estimator: Finite Sample Oracle Inequalities and Examples". U.C. Berkeley Division of Biostatistics Working Paper Series. Working Paper 130.
+  * van der Laan, M. J., Polley, E. C., & Hubbard, A. E. (2007). Super learner. Statistical applications in genetics and molecular biology, 6, Article25. https://doi.org/10.2202/1544-6115.1309
+:::
+
+## Super Learner {background-image="https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1287" background-color='white' background-opacity='90%'}
+
+:::{.columns}
+:::{.column width='75%'}
+![](images/sl_diagram_polley.png){max-height='60%'}
+:::
+
+:::{.column width='25%'}
+:::{ style="font-size: 50%;"}
+Polley, E. C., Rose, S., & van der Laan, M. J. (2011). *Super Learning*. In M. J. van der Laan & S. Rose (Eds.), *Targeted Learning: Causal Inference for Observational and Experimental Data* (Chapter 3). Springer.
+:::
+:::
+:::
+
+## Super Learner  {background-image="https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1287" background-color='white' background-opacity='90%'}
+
+![](images/sl_woody_carbon.gif)
+
+::: {style="font-size: 45%;"}
+R. Uddien Shaik, M. Alipour, E. Rowell, A. Watts, C. Woodall and E. Taciroglu, "Remote Sensing and Mapping of Fine Woody Carbon With Satellite Imagery and Super Learner," in IEEE Geoscience and Remote Sensing Letters, vol. 22, pp. 1-5, 2025, Art no. 2500205, doi: 10.1109/LGRS.2024.3503585.
+:::
+
+
+## Intro 
+
+The super learner algorithm has been implemented several times already: 
+
+  * Eric Polley's package `{SuperLearner}` (~2010)
+  * `{sl3}` - Super machine learning with pipelines (~2021)
+  * `{mlr3superlearner}` - Super learner using the `{mlr3}` framework (~2024)
+  
+:::{.incremental}
+:::{.fragment}
+But these approaches so far have one major deficiency: 
+formulas are not upfront and center! 
+:::
+:::
+
+## Why is this a problem? {#custom-code-slide background-image='https://images.unsplash.com/photo-1522441815192-d9f04eb0615c?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=927' background-color='white' background-opacity='35%'}
+
+Many modeling paradigms (smoothing splines like GAMs in `{mgcv}`, random effects
+in `lme4`, even interaction terms in `glm`) are most easily specified using 
+formula features! 
+
+:::{style="font-size: 75%;" .highlight}
+
+  * `y ~ s(x1) + x2 + x3 + ...          # univariate spline`
+  * `y ~ s(x1, x2) + x3 + ...           # multivariate spline` 
+  * `y ~ (1 | cluster) + x1 + x2 + ...  # random intercepts` 
+  * `y ~ (x1 | cluster) + x2 + x3 + ... # random slopes`
+  * `y ~ offset(x3) + x1:x2 + ...       # offsets+interaction`   
+:::
+
+## Introducing `{nadir}` 
+
+We make it so users can specify learners with formulas easily!
+
+```r
+library(nadir)
+
+# let's use a few basic learners
+learners <- list(
+     glm = lnr_glm,
+     rf = lnr_rf,
+     glmnet = lnr_glmnet
+  )
+# many more learners are available, see ?learners
+
+sl_model <- super_learner(
+  data = mtcars,
+  formula = mpg ~ cyl + hp + disp,
+  learners = learners)
+```
+
+## Introducing `{nadir}` 
+
+:::{style="font-size: 90%;"}
+```{r, echo=TRUE, cache=TRUE}
+library(nadir)
+
+learners <- list(
+     glm1 = lnr_glm,
+     glm2 = lnr_glm,
+     rf = lnr_rf,
+     glmnet = lnr_glmnet
+  )
+
+sl_model <- super_learner(
+  data = mtcars,
+  formulas = list(
+    .default = mpg ~ cyl + hp,
+    glm1 = mpg ~ cyl:hp + disp,
+    glm2 = mpg ~ poly(hp, 3) + cyl*disp),
+  learners = learners)
+
+predict(sl_model, mtcars) |> head()
+```
+:::
+
+
+## Functional Programming
+
+Let's think about what a `learner` needs to be 
+
+It needs to be a `function` that takes in a dataset and formula, and
+returns a prediction function. 
+
+```r
+# a simplified example
+
+lnr_glm <- function(data, formula, ...) {
+  model <- glm(data = data, formula = formula, ...)
+
+  predict_from_trained_lm <- function(newdata) {
+    predict(model, newdata = newdata, type = 'response')
+  }
+  return(predict_from_trained_lm)
+}
+```
+
+## Programming -- Closures
+
+:::{style='font-size: 75%'}
+What are closures? 
+
+- A closure is a function plus the environment that carries the values it needs.  
+- The function remembers variables from where it was created—even after that scope has ended.
+- The main idea is to store the configuration/state and reuse it safely many times
+
+:::{.incremental}
+- In our context, these are the `predict_from_trained_model` functions 
+returned by a learner.
+:::
+:::
+
+## Orientation to README 
+
+:::{.incremental style='font-size: 80%'}
+- <https://github.com/ctesta01/nadir/blob/main/R/super_learner.R#L329-L330>
+- <https://github.com/ctesta01/nadir/blob/main/R/super_learner.R#L524-L530>
+
+:::{.fragment}
+<center>
+[![](images/readme.png){height='500px'}](https://github.com/ctesta01/nadir/)
+</center>
+:::
+:::
+
+
+# Advice for Prospective Package Developers
+
+## Packaging -- `{usethis}`
+
+Have you ever thought about writing your own package? 
+
+  - <https://r-pkgs.org/>
+  - `usethis::create_package()` is fantastic!
+
+## Packaging -- `{pkgdown}`
+
+Documentation is everything! 
+
+  - `usethis::use_pkgdown()` 
+  - <https://pkgdown.r-lib.org/>
+
+## Packaging -- `{testthat}` 
+
+  - `usethis::use_testthat()`
+
+:::{.incremental style='font-size: 90%'}
+:::{.fragment}
+Every time I've had to rewrite the internals to: 
+:::
+
+  * Handle learners failing gracefully
+  * Pass `family = ...` or `glm = ...` (earth) or `objective = ...` (xgboost) for the user
+  * Make the output an S3 object with a `predict()` method
+
+:::{.fragment}
+I just re-run the tests and can be confident that I haven't royally f'ed the package
+internals. 😁
+:::
+:::
+
+## Features -- Outcome Types 
+
+![](images/binary_and_continuous.png){max-height='25%'}
+
+## Features -- Outcome Types
+
+![](images/binary_table.png)
+
+## Features -- Outcome Types 
+
+![](images/binary_predictions.png)
+
+:::{.incremental}
+:::{.fragment style='font-size: 65%;'}
+We also support multiclass regression!
+:::
+:::
+
+## Features -- Outcome Types -- Density Estimation
+
+![](images/density_estimation.png)
+
+## Features -- Outcome Types -- Survival 
+
+![](images/survival.png)
+
+See <https://ctesta01.github.io/nadir/articles/Survival.html>
+
+## Features -- Clusters, Strata, Weights
+
+Clustered data, stratification, and weights are important to handle
+correctly:
+
+:::{.incremental style='font-size: 80%;'}
+:::{.nonincremental}
+  * Typically, each cluster should be assigned to one CV-split, not
+  broken up. 
+:::
+  * With categorical variables (strata), it's important that 
+  every CV training dataset has every strata represented. E.g., 
+  it should be obvious a `glm` will tell you it cannot estimate 
+  a fixed effect for the `strata = '1'` level if no one in the
+  training dataset has `strata = '1'`. 
+  * Weights are passed downstream to every learner and incorporated
+  in the 'meta-regression' stage.
+  
+:::{.fragment style='font-size: 70%'}
+<https://ctesta01.github.io/nadir/articles/Clustered-Data.html><br>
+<https://ctesta01.github.io/nadir/articles/Using-Weights.html>
+:::
+:::
+
+
+## Features -- Parallel Processing
+
+<br>
+If you're on a personal computer, it's as simple as  <br><br>
+```r
+library(nadir)
+plan(multisession) # from the future package
+
+super_learner(...) # run the same problem as you would
+```
+<br><br>
+
+:::{.incremental}
+:::{.fragment style='font-size: 65%'}
+If you're working with larger data, it can be useful to also specify `options(future.globals.maxSize = +Inf)`.
+:::
+:::
+
+## Features -- Parallel Processing
+
+If you're on a Unix computing server, this can be subtly changed to
+the following for big speed improvements! <br><br>
+
+```r
+library(nadir)
+plan(multicore) # from the future package
+
+super_learner(...) # run the same problem as you would
+```
+
+<br><br>
+
+:::{.incremental}
+:::{.fragment style='font-size: 85%'}
+Unfortunately, `plan(multicore)` does not play nice with RStudio. Beware! 👻
+:::
+:::
+
+## Benchmarking Results
+
+:::{.incremental}
+:::{.nonincremental}
+:::{.fragment}
+![](images/benchmark_iris1.png){.absolute}
+:::
+:::
+
+:::{.fragment}
+![](images/benchmark_iris2.png){.absolute}
+:::
+
+:::{.fragment}
+![](images/benchmark_penguins1.png){.absolute}
+:::
+
+:::{.fragment}
+![](images/benchmark_penguins2.png){.absolute}
+:::
+:::
+
+# Optimality Results for Super Learner 
+
+## Finite Sample Oracle Inequality
+<emph>van der Laan, Polley, and Hubbard '07</emph>
+
+:::{.incremental}
+* Observations $O_i=(Y_i,X_i)$ are from $P_0$
+* Parameter of interest is $\psi_0(x)=\mathbb{E}_{P_0}(Y\mid X=x)$, 
+i.e., the minmizer of $\mathbb{E}_{P_0}\, L(O,\psi)$ with 
+squared error loss $L(O,\psi)=(Y-\psi(X))^2$
+* We have a finite or growing library of candidate learners 
+$\Psi_k : P_n \mapsto \psi_k(\cdot), k=1,\ldots,K(n)$
+:::
+
+
+## Finite Sample Oracle Inequality
+
+:::{.incremental style='font-size: 90%'}
+* Let $B_n\in\{0,1\}^n$ denote a random training/validation split and $p$
+the validation fraction.
+* Define the empirical distributions $P_n^0,\, P_n^1$ for the training
+and validation samples.
+* The CV selector chooses the index minimizing estimated risk as 
+$$\hat K(P_n)=\arg\min_k \mathbb{E}_{B_n}\!\int L(o,\Psi_k(P_n^0))\,dP_n^1(o).$$
+* The *oracle selector* (which knows $P_0$) is 
+$$\tilde K(P_n)
+=\arg\min_k \mathbb{E}_{B_n}\!\int L(o,\Psi_k(P_n^0))\,dP_0(o).$$
+:::
+
+## Finite Sample Oracle Inequality
+
+Let $d_0(\psi,\psi_0)=\mathbb{E}_{P_0}\{L(O,\psi)-L(O,\psi_0)\}$ denote
+the excess risk. Under boundedness and variance assumptions, 
+for any $\lambda > 0$, there exists a $C(\lambda) > 0$ such that <br><br>
+
+:::{style='font-size: 90%; background-color: lightblue; padding: 10px;'}
+$$
+\begin{aligned}
+\mathbb{E}\, d_0(\Psi_{\hat K(P_n)}(P_n^0),\psi_0)
+& \; \le \;
+(1+2\lambda)\,
+\mathbb{E}\, d_0(\Psi_{\tilde K(P_n)}(P_n^0),\psi_0) \\ 
+& \quad\quad\quad +\; 
+2C(\lambda)\frac{1+\log K(n)}{np}.
+\end{aligned}$$
+:::
+
+## Asymptotic Optimality
+
+:::{style='font-size: 80%'}
+Suppose that 
+
+* $P((Y, X) \in (\mathcal Y, \mathcal X)) = 1$ where $\mathcal Y \subset \mathbb R$ and $\mathcal X$ are bounded. 
+* The super learner is specified over a fixed library:
+$$
+\hat\psi_{\text{SL}}(x)
+=\Psi^*\!\left(\Psi_1(P_n)(x),\ldots,\Psi_J(P_n)(x)\right),
+$$
+where $\Psi^*$ is the cross-validated meta-learner minimizing risk over combinations
+of base learners.
+* So long as the oracle selector has asymptotically vanishing excess risk, then
+
+:::
+
+:::{style='font-size: 90%; background-color: lightblue; padding: 10px;'}
+$$
+\mathbb{E}\, d_0(\hat\psi_{\text{SL}},\psi_0)
+\;\le\;
+(1+o(1))\,
+\inf_{\alpha\in\mathcal{A}}
+\mathbb{E}\, d_0(\psi_{\alpha},\psi_0)
++o_P(n^{-1}),
+$$
+:::
+
+# Future Directions {background-image='https://plus.unsplash.com/premium_photo-1663133679087-bc5deb50ab00?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1302' background-color='black' background-opacity='70%'}
+
+  * Efficient Influence Function based Methods
+  * Submitting to CRAN, rOpenSci, JOSS
+  * We may extend to time-series and more outcome types in the future!
+
+
+## 
+
+:::{.columns}
+
+:::{.column width='50%'}
+<center>
+<br><br>
+<span style="font-family: 'Meow Script', cursive; font-weight: 400;">
+<h1 style="font-family: 'Meow Script', cursive; font-weight: 400;"><i>Finito</i></h1>
+
+<br><br>
+<h1 style="font-family: 'Meow Script', cursive; font-weight: 400;">Any questions?</h1>
+</span>
+</center>
+:::
+
+:::{.column width='50%'}
+![](images/hodu_fall.jpg){.absolute right=50 top=0}
+:::
+
+:::
